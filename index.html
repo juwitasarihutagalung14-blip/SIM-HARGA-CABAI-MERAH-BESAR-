@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard Harga Cabai Merah Besar - Sumatera Utara</title>
+<style>
+:root{--dk:#8E0A0E;--red:#B10F0F;--cor:#F66B65;--brick:#AC2623;--pink:#FBD5D5;--bg:#FDF8F6;--soft:#F4B9B6;--line:#E8C4C1;--grn:#2E9E4F;--bad:#C62828;--tx:#3a1517}
+*{box-sizing:border-box;margin:0}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--tx);font-size:14px}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+aside{background:var(--dk);color:#fff;padding:22px 18px;position:sticky;top:0;height:100vh;overflow:auto}
+aside h2{font-size:20px}aside .sub{color:var(--soft);font-size:12px;margin:2px 0 20px}
+aside label{display:block;font-size:10px;font-weight:700;letter-spacing:.5px;color:var(--soft);margin:14px 0 5px}
+aside select{width:100%;padding:9px;border:0;border-bottom:3px solid var(--cor);border-radius:3px;background:#fff;color:var(--dk);font-weight:700;font-size:13px}
+aside .big{font-size:22px;font-weight:700}
+aside h4{color:var(--cor);font-size:11px;margin:24px 0 6px;letter-spacing:.5px}
+aside .v{font-weight:700;margin-bottom:8px}aside small{color:var(--soft);display:block;font-size:11px}
+aside .src{font-size:10px;color:var(--soft);font-style:italic;margin-top:24px;line-height:1.4}
+main{padding:22px 28px;min-width:0}
+h1{color:var(--dk);font-size:28px}
+.subt{font-style:italic;color:var(--brick);margin:4px 0 10px;font-size:13px}
+hr{border:0;border-top:2px solid var(--dk);margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.k{border-radius:10px;padding:14px 16px;color:#fff}
+.k b{display:block;font-size:12px}.k .n{font-size:26px;font-weight:700;margin:6px 0 2px}.k i{font-size:11px;opacity:.95}
+.k1{background:var(--red)}.k2{background:var(--cor)}.k3{background:var(--brick)}.k4{background:var(--pink);color:var(--dk)}
+.ins{background:var(--pink);border-left:5px solid var(--cor);border-radius:8px;padding:12px 16px;margin:14px 0;font-size:13px;line-height:1.5}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.p{background:#fff;border-radius:10px;box-shadow:0 1px 4px rgba(142,10,14,.12);overflow:hidden;margin-top:14px}
+.g2 .p{margin-top:0}
+.p h3{background:linear-gradient(90deg,var(--dk),var(--red));color:#fff;font-size:14px;padding:9px 14px}
+.p .b{padding:10px 12px}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:Arial,sans-serif;font-size:11px;fill:#6b3a3c}
+.leg{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:11px;margin-top:4px}
+.leg span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:5px;background:var(--c);border-radius:2px}
+.cr{display:flex;justify-content:space-between;padding:7px 4px;border-bottom:1px solid #f3e1df}
+.cr span:first-child{color:var(--brick)}.cr b{color:var(--dk)}
+.sk{background:var(--dk);color:#fff;font-weight:700;margin-top:10px;padding:7px 8px;border-radius:4px}
+.hl{background:var(--pink)}
+.vol{display:flex;justify-content:space-between;align-items:center;padding:7px 4px}
+.vol input{width:120px;padding:6px;text-align:right;border:1px solid #c9a;background:#FFF2CC;color:#00f;font-weight:700;border-radius:4px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--red);color:#fff;padding:8px;text-align:right;font-size:12px}th:first-child,td:first-child{text-align:left}
+td{padding:8px;text-align:right;border-bottom:1px solid #f3e1df}
+tr.sel td{background:var(--pink);font-weight:700}
+.up{color:var(--grn);font-weight:700}.dn{color:var(--bad);font-weight:700}
+.note{font-size:11px;color:var(--brick);font-style:italic;margin:10px 0}
+.tw{overflow-x:auto}
+@media(max-width:1000px){.app{grid-template-columns:1fr}aside{position:static;height:auto}.kpis{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}main{padding:16px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+ <h2>🌶 HARGA CABAI</h2><div class="sub">Merah Besar | Sumatera Utara</div>
+ <label>DATA TERAKHIR</label><div class="big" id="last"></div><small id="nw"></small>
+ <label>PILIH PASAR (KOTA)</label><select id="kota"></select>
+ <label>PILIH PERIODE</label><select id="per"></select>
+ <label>BANDINGKAN DENGAN</label><select id="pemb"></select>
+ <label>BASIS HARGA ACUAN</label><select id="basis"></select>
+ <label>TOLERANSI PENAWARAN (±)</label><select id="tol"></select>
+ <h4>INFO PASAR (TERKINI)</h4>
+ <small>Kota harga tertinggi</small><div class="v" id="hi"></div>
+ <small>Kota harga terendah</small><div class="v" id="lo"></div>
+ <small>Rentang periode</small><div class="v" id="rng"></div>
+ <div class="src">Sumber: BASIS DATA BU JUNITA - harga cabai merah besar pasar tradisional tingkat kab/kota, Sumatera Utara (mingguan). Data awal dalam Rp ribu/kg, dikonversi ke Rp/kg (x1.000).</div>
+</aside>
+<main>
+ <h1>Dashboard Harga Cabai Merah Besar</h1>
+ <div class="subt" id="subt"></div><hr>
+ <div class="kpis">
+  <div class="k k1"><b>Harga Terkini (Rp/kg)</b><div class="n" id="k1"></div><i id="k1s"></i></div>
+  <div class="k k2"><b>Perubahan vs Minggu Lalu</b><div class="n" id="k2"></div><i id="k2s"></i></div>
+  <div class="k k3"><b>Rata-rata Periode (Rp/kg)</b><div class="n" id="k3"></div><i id="k3s"></i></div>
+  <div class="k k4"><b>Rekomendasi Harga Penawaran</b><div class="n" id="k4"></div><i id="k4s"></i></div>
+ </div>
+ <div class="ins" id="ins"></div>
+ <div class="p"><h3>Tren Harga Mingguan (area pink = periode terpilih)</h3><div class="b"><div id="c1"></div><div class="leg" id="l1"></div></div></div>
+ <div class="g2" style="margin-top:14px">
+  <div class="p"><h3>Perbandingan Harga Antar Kota (Rp/kg)</h3><div class="b"><div id="c2"></div><div class="leg"><span style="--c:var(--red)">Harga terkini</span><span style="--c:var(--cor)">Rata-rata periode</span></div></div></div>
+  <div class="p"><h3>Kalkulator Penawaran</h3><div class="b">
+   <div class="cr"><span>Pasar acuan</span><b id="a1"></b></div><div class="cr"><span>Basis harga</span><b id="a2"></b></div><div class="cr"><span>Toleransi penawaran</span><b id="a3"></b></div>
+   <div class="sk">Skema Penawaran - Harga (Rp/kg)</div>
+   <div class="cr"><span>Cepat laku (- toleransi)</span><b id="s1"></b></div><div class="cr hl"><span>Harga pasar (acuan)</span><b id="s2"></b></div><div class="cr"><span>Maksimal (+ toleransi)</span><b id="s3"></b></div>
+   <div class="vol"><span>Volume (kg) ✎</span><input id="vol" type="number" min="0" value="1000"></div>
+   <div class="cr"><span>Nilai di harga acuan</span><b id="v1"></b></div><div class="cr"><span>Selisih di batas bawah</span><b class="dn" id="v2"></b></div>
+   <div class="ins" style="margin:10px 0 0;font-size:12px" id="sig"></div>
+  </div></div>
+ </div>
+ <div class="g2" style="margin-top:14px">
+  <div class="p"><h3>Perubahan Harga Mingguan (%)</h3><div class="b"><div id="c3"></div><div class="leg"><span style="--c:var(--grn)">Naik</span><span style="--c:var(--bad)">Turun</span></div></div></div>
+  <div class="p"><h3>Rata-rata Harga per Bulan (Rp/kg)</h3><div class="b"><div id="c4"></div><div class="leg" id="l4"></div></div></div>
+ </div>
+ <div class="p"><h3>Ringkasan Harga Semua Kota</h3><div class="tw"><table><thead><tr><th>Kota / Pasar</th><th>Harga Terkini</th><th>Δ Mgg</th><th>Rata-rata Periode</th><th>Terendah</th><th>Tertinggi</th><th>vs Kota Terpilih</th><th>Tren 4 Mgg</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+ <div class="note">Δ Mgg = perubahan dari minggu sebelumnya. Baris berwarna = kota terpilih. Data sumber dalam Rp ribu/kg dikali faktor satuan (F di bagian script).</div>
+</main>
+</div>
+<script>
+// ===== DATA (Rp ribu/kg, mingguan Senin 01/12/2025 - 27/07/2026) =====
+const F=1000; // faktor satuan: ubah ke 1 bila data sudah dalam Rupiah penuh
+const raw={
+"Kota Gunung Sitoli":"193,75 100 77,5 72,25 60 67,5 40 42,5 35 36,25 43,75 43,75 45 37,5 32,5 33,75 36,25 30 30 31,25 26,25 35 40 41,25 38,75 42,5 43,75 43,75 51,25 53,75 56,25 52,5 42,5 40 56,25",
+"Kota Medan":"90 52,6 49,9 37,8 29,2 29,3 22,9 22,9 29,6 32,4 37,7 37,5 32,6 26,2 25,2 39,1 35,7 20,8 21,8 21,2 29,1 36,8 33,3 30,4 31,5 64,3 39,9 36,8 44,3 45,1 47,6 36,1 29,2 36,5 44,4",
+"Kota Padang Sidempuan":"87,5 65 66,5 56 45 46,5 33,5 29 25 41 40 47 47,5 40 30 29 30 25 26 25 26 27,5 30 35 35 37,5 40 39 40 46,5 50 45 40 36 40",
+"Kota Pematang Siantar":"61,75 61,75 58,75 50 35,75 34 27,25 23 25,75 37,5 37,75 39 39,5 22,75 20,75 33,75 28 19,5 18 18,25 26,5 31 33,25 31,5 30,5 42,25 39 35,25 41,5 38,25 43 34,5 35 29 40,75",
+"Kota Sibolga":"245 57,5 58,25 41,5 33 33 23,25 21 21,25 28,5 40,25 39,25 40 22,75 22,75 31,5 36 20 19,75 16,5 25,5 27,75 33,25 32,5 28,25 37 33,5 38,5 47,5 46,25 46,5 35 36,25 35,5 48,5"};
+const C={};for(const k in raw)C[k]=raw[k].split(" ").map(x=>+x.replace(",","."));
+const names=Object.keys(C),AVG="Rata-rata 5 Kota",T=35;
+const DT=[...Array(T)].map((_,i)=>new Date(Date.UTC(2025,11,1+7*i)));
+const MN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+const PER={"4 Minggu Terakhir":4,"8 Minggu Terakhir":8,"12 Minggu Terakhir":12,"16 Minggu Terakhir":16,"26 Minggu Terakhir":26,"Semua Periode":T};
+const BAS=["Harga Terkini","Rata-rata Periode","Rata-rata 4 Minggu Terakhir"];
+const TOL=[0,.01,.02,.03,.05,.07,.1];
+// ===== HELPER =====
+const $=id=>document.getElementById(id);
+const m=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const rp=n=>"Rp "+Math.round(n).toLocaleString("id-ID");
+const nf=n=>Math.round(n).toLocaleString("id-ID");
+const pc=(x,s)=>(s&&x>=0?"+":x<0?"-":"")+Math.abs(x*100).toFixed(1).replace(".",",")+"%";
+const lbl=d=>d.getUTCDate()+" "+MN[d.getUTCMonth()]+" "+d.getUTCFullYear();
+const sh=d=>d.getUTCDate()+" "+MN[d.getUTCMonth()];
+const ser=n=>n===AVG?DT.map((_,i)=>m(names.map(k=>C[k][i]))*F):C[n].map(x=>x*F);
+const nice=v=>{const p=Math.pow(10,Math.floor(Math.log10(v/4)));const f=[1,2,5,10].find(x=>x*p*4>=v);const st=f*p;return[st,st*Math.ceil(v/st)]};
+const opt=(id,arr,def,txt)=>{$(id).innerHTML=arr.map(v=>`<option value="${v}"${v==def?" selected":""}>${txt?txt(v):v}</option>`).join("")};
+opt("kota",names,"Kota Medan");opt("per",Object.keys(PER),"12 Minggu Terakhir");opt("pemb",[...names,AVG],AVG);opt("basis",BAS,BAS[0]);opt("tol",TOL,.03,v=>"±"+v*100+"%");
+const lg=a=>a.map(([c,t])=>`<span style="--c:${c}">${t}</span>`).join("");
+function ygrid(pl,pt,pw,ph,mx,st){let s="";for(let v=0;v<=mx;v+=st){const y=pt+ph-ph*v/mx;s+=`<line x1="${pl}" x2="${pl+pw}" y1="${y}" y2="${y}" stroke="#f0dcda"/><text x="${pl-6}" y="${y+4}" text-anchor="end">${nf(v)}</text>`}return s}
+// ===== RENDER =====
+function render(){
+ const kota=$("kota").value,N=PER[$("per").value],pemb=$("pemb").value,basis=$("basis").value,tol=+$("tol").value,vol=+$("vol").value||0;
+ const i0=T-N,s=ser(kota),cp=ser(pemb),w=s.slice(i0);
+ const term=s[T-1],lalu=s[T-2],d=term/lalu-1,rata=m(w),mn=Math.min(...w),mx=Math.max(...w);
+ const sd=Math.sqrt(w.reduce((a,x)=>a+(x-rata)**2,0)/Math.max(1,N-1)),z=sd?(term-rata)/sd:0;
+ const r4=m(s.slice(T-4)),ch4=term/s[T-5]-1,tren=ch4>.02?"Naik":ch4<-.02?"Turun":"Stabil";
+ const ac=basis===BAS[0]?term:basis===BAS[1]?rata:r4,lo=ac*(1-tol),hi=ac*(1+tol);
+ const pos=z>1?"Di atas kisaran normal":z<-1?"Di bawah kisaran normal":"Dalam kisaran normal";
+ const saran=z>1?"Harga di atas kisaran normal periode ini: momentum baik, segera tawarkan di harga pasar atau sedikit di bawahnya agar cepat laku.":z<-1?"Harga di bawah kisaran normal periode ini: pertimbangkan menahan stok atau tawarkan mendekati rata-rata periode.":`Harga dalam kisaran normal: tawarkan di rentang ${rp(lo)} - ${rp(hi)}/kg agar tepat sasaran.`;
+ const rows=names.map(n=>{const a=ser(n);return{n,t:a[T-1],w:a[T-1]/a[T-2]-1,av:m(a.slice(i0)),mn:Math.min(...a.slice(i0)),mx:Math.max(...a.slice(i0)),v:a[T-1]/term-1,c4:a[T-1]/a[T-5]-1}});
+ const by=[...rows].sort((a,b)=>b.t-a.t);
+ // teks
+ $("last").textContent=lbl(DT[T-1]);$("nw").textContent=T+" minggu data tersedia";
+ $("subt").textContent=`Harga pasar tradisional  |  ${kota}  |  ${$("per").value} (${lbl(DT[i0])} - ${lbl(DT[T-1])})`;
+ $("hi").textContent=by[0].n;$("lo").textContent=by[4].n;$("rng").textContent=lbl(DT[i0])+" - "+lbl(DT[T-1]);
+ $("k1").textContent=rp(term);$("k1s").textContent="per "+lbl(DT[T-1]);
+ $("k2").textContent=(d>=0?"▲ ":"▼ ")+pc(Math.abs(d));$("k2s").textContent=(d>=0?"naik ":"turun ")+rp(Math.abs(term-lalu))+"/kg";
+ $("k3").textContent=rp(rata);$("k3s").textContent=`Min ${rp(mn)}  |  Maks ${rp(mx)}`;
+ $("k4").textContent=rp(ac);$("k4s").textContent=`Rentang ${nf(lo)} - ${nf(hi)}`;
+ $("ins").textContent=`${kota} (${lbl(DT[T-1])}): ${rp(term)}/kg, ${d>=0?"naik":"turun"} ${pc(Math.abs(d))} dari minggu lalu; tren 4 minggu ${tren.toLowerCase()}. ${saran}`;
+ $("a1").textContent=kota;$("a2").textContent=basis;$("a3").textContent="±"+tol*100+"%";
+ $("s1").textContent=rp(lo);$("s2").textContent=rp(ac);$("s3").textContent=rp(hi);
+ $("v1").textContent=rp(vol*ac);$("v2").textContent=(vol*(lo-ac)<0?"-":"")+rp(Math.abs(vol*(lo-ac)));
+ $("sig").textContent=`Tren 4 minggu: ${tren} (${pc(ch4,1)}). Posisi harga: ${pos}. Termahal saat ini: ${by[0].n}; termurah: ${by[4].n}.`;
+ // tabel
+ $("tb").innerHTML=rows.map(r=>`<tr class="${r.n===kota?"sel":""}"><td>${r.n}</td><td>${rp(r.t)}</td><td class="${r.w>=0?"up":"dn"}">${r.w>=0?"▲":"▼"} ${pc(Math.abs(r.w))}</td><td>${rp(r.av)}</td><td>${nf(r.mn)}</td><td>${nf(r.mx)}</td><td>${pc(r.v,1)}</td><td class="${r.c4>.02?"up":r.c4<-.02?"dn":""}">${r.c4>.02?"▲ Naik":r.c4<-.02?"▼ Turun":"► Stabil"}</td></tr>`).join("");
+ // grafik 1: tren
+ {const W=900,H=300,pl=62,pt=10,pw=W-pl-10,ph=H-pt-28,[st,my]=nice(Math.max(...s,...cp)),x=i=>pl+pw*i/(T-1),y=v=>pt+ph-ph*v/my;
+  const path=a=>a.map((v,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)).join("");
+  let g=ygrid(pl,pt,pw,ph,my,st)+`<rect x="${x(i0)}" y="${pt}" width="${x(T-1)-x(i0)}" height="${ph}" fill="#F9D3D1" opacity=".7"/>`;
+  DT.forEach((t,i)=>{if(i%4===0)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${sh(t)}</text>`});
+  g+=`<path d="${path(s)}" fill="none" stroke="#B10F0F" stroke-width="3"/><path d="${path(cp)}" fill="none" stroke="#F66B65" stroke-width="2"/><line x1="${x(0)}" x2="${x(T-1)}" y1="${y(rata)}" y2="${y(rata)}" stroke="#AC2623" stroke-dasharray="5 4"/>`;
+  s.forEach((v,i)=>g+=`<circle cx="${x(i)}" cy="${y(v)}" r="6" fill="transparent"><title>${lbl(DT[i])}: ${rp(v)}</title></circle>`);
+  $("c1").innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+  $("l1").innerHTML=lg([["#F9D3D1","Periode dipilih"],["#B10F0F",kota],["#F66B65",pemb],["#AC2623","Rata-rata periode (garis putus)"]])}
+ // grafik 2: perbandingan kota
+ {const W=460,H=300,pl=118,pt=6,pw=W-pl-60,ph=H-pt-6,[,my]=nice(Math.max(...by.map(r=>Math.max(r.t,r.av)))),rh=ph/5;let g="";
+  by.forEach((r,i)=>{const y0=pt+i*rh;g+=`<text x="${pl-6}" y="${y0+rh/2+4}" text-anchor="end">${r.n.replace("Kota ","")}</text>`;
+   [[r.t,"#B10F0F",0],[r.av,"#F66B65",1]].forEach(([v,c,j])=>{const bw=pw*v/my;g+=`<rect x="${pl}" y="${y0+8+j*(rh-16)/2}" width="${bw}" height="${(rh-16)/2-2}" fill="${c}"><title>${r.n}: ${rp(v)}</title></rect><text x="${pl+bw+4}" y="${y0+8+j*(rh-16)/2+(rh-16)/4+1}">${nf(v)}</text>`})});
+  $("c2").innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`}
+ // grafik 3: perubahan mingguan
+ {const W=460,H=300,pl=44,pt=10,pw=W-pl-8,ph=H-pt-28,ws=[];for(let i=Math.max(i0,1);i<T;i++)ws.push([i,s[i]/s[i-1]-1]);
+  const am=Math.max(.1,...ws.map(a=>Math.abs(a[1]))),mm=Math.ceil(am*10)/10,y=v=>pt+ph/2-(ph/2)*v/mm,bw=pw/T;
+  let g="";for(let k=-mm;k<=mm+1e-9;k+=mm/2){g+=`<line x1="${pl}" x2="${pl+pw}" y1="${y(k)}" y2="${y(k)}" stroke="#f0dcda"/><text x="${pl-5}" y="${y(k)+4}" text-anchor="end">${Math.round(k*100)}%</text>`}
+  ws.forEach(([i,v])=>{const x=pl+i*bw;g+=`<rect x="${x+1}" y="${Math.min(y(0),y(v))}" width="${bw-2}" height="${Math.abs(y(v)-y(0))}" fill="${v>=0?"#2E9E4F":"#C62828"}"><title>${lbl(DT[i])}: ${pc(v,1)}</title></rect>`});
+  DT.forEach((t,i)=>{if(i%5===0)g+=`<text x="${pl+i*bw+bw/2}" y="${H-8}" text-anchor="middle">${sh(t)}</text>`});
+  $("c3").innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`}
+ // grafik 4: bulanan
+ {const W=460,H=300,pl=52,pt=10,pw=W-pl-8,ph=H-pt-28,a5=ser(AVG),M=[];
+  DT.forEach((t,i)=>{const key=t.getUTCFullYear()*12+t.getUTCMonth();let o=M.find(q=>q.k===key);if(!o)M.push(o={k:key,l:MN[t.getUTCMonth()]+" "+String(t.getUTCFullYear()).slice(2),a:[],b:[]});o.a.push(s[i]);o.b.push(a5[i])});
+  M.forEach(o=>{o.a=m(o.a);o.b=m(o.b)});
+  const[st,my]=nice(Math.max(...M.map(o=>Math.max(o.a,o.b)))),cw=pw/M.length,y=v=>pt+ph-ph*v/my;
+  let g=ygrid(pl,pt,pw,ph,my,st),pts=[];
+  M.forEach((o,i)=>{const cx=pl+i*cw+cw/2;g+=`<rect x="${cx-cw*.3}" y="${y(o.a)}" width="${cw*.6}" height="${pt+ph-y(o.a)}" fill="#B10F0F"><title>${o.l}: ${rp(o.a)}</title></rect><text x="${cx}" y="${H-8}" text-anchor="middle">${o.l}</text>`;pts.push(cx+","+y(o.b))});
+  g+=`<polyline points="${pts.join(" ")}" fill="none" stroke="#F66B65" stroke-width="3"/>`+pts.map(p=>`<circle cx="${p.split(",")[0]}" cy="${p.split(",")[1]}" r="4" fill="#F66B65"/>`).join("");
+  $("c4").innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;$("l4").innerHTML=lg([["#B10F0F",kota],["#F66B65",AVG]])}
+}
+["kota","per","pemb","basis","tol","vol"].forEach(id=>$(id).addEventListener("input",render));
+render();
+</script>
+</body>
+</html>
